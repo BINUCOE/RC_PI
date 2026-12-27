@@ -111,7 +111,7 @@ all C1 R2 values and all C3 errors were recomputed with separate code from the s
 
 Second computer, CPU only, 2 cores, no network, load about 10. Upstream was still at 9da2430. C1, C2, C3 and C5 gave the values above. The criteria were not changed; the demo now prints how many cases pass: C1 0 of 12, C2 1 of 12, C3 0 of 9, all NOT MET.
 
-**C4 here:** HDC 0.36 against 0.20 ms (ratio 1.84), GC 0.41 against 2.56 ms (0.16), both 0.28.
+**C4 here:** HDC 0.36 against 0.20 ms (ratio 1.84), GC 0.41 against 2.56 ms (0.16), both 0.28. A second run, from a fresh clone of this branch, gave 2.07, 0.15 and 0.27, and the same values for C1, C2 and C3.
 
 **Causes, tested one by one without training** (`docker/variants.py`, written after the criteria; the scaler is recomputed from the bundled states and the split of the training script). Median heading error in degrees over the whole recording, without any rotation:
 
@@ -137,7 +137,7 @@ Second computer, CPU only, 2 cores, no network, load about 10. Upstream was stil
 | Self | Self | 44.6 (44.0) | 43.7 (3.0) | 4.0 (1.5) |
 | Self | KITTI_00 | 3.2 (3.2) | 43.5 (3.0) | 3.8 (1.5) |
 
-The position is followed with a delay of up to about 6 cells while the robot moves fast. With this change the reservoir needs 0.44 of the time of the bundled attractor networks (0.28 before). These tests only show that the networks keep the value given to them; the summation is done outside the networks and is exact here by definition.
+The position is followed with a delay (about 6 cells in the median for KITTI x). After the best rotation, 8 of the 9 cases of C3 would be within its limit if Self takes the heading network of KITTI_00; grid x of KITTI_07 is not. With this change the reservoir needs 0.41 to 0.44 of the time of the bundled attractor networks (0.27 to 0.28 before). These tests only show that the networks keep the value given to them; the summation is done outside the networks and is exact here by definition.
 
 **Heading unit in `main.py`:** `curYawTheta` is a cell index (0 to 36), but it is multiplied by pi/180. The MATLAB NeuroSLAM multiplies it by the size of a cell (`YAW_HEIGHT_HDC_Y_TH_SIZE`). In all three bundled grid recordings the direction of motion stays between 0 and 36 degrees, so they were probably recorded in this way.
 
